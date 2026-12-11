@@ -24,6 +24,30 @@
           "value": "肯定答案将给出由支配多项式实现的非平凡奇数阶群，并给出 Oboudi 关于仅有实根的支配多项式之猜想的反例。否定答案将无条件确立奇数阶的实现障碍。"
         }
       },
+      "review": {
+        "boundary_cases": "On the graph with no vertices the empty dominating set contributes the polynomial one. Its group has order one, so permitting that graph cannot supply a witness.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition is existence of a graph for which the entire polynomial has a Galois group of odd order greater than one.",
+          "correspondence": "Relabel a finite graph by its vertex count, filter its subsets by the adjacency condition, and sum one variable power per dominating set. The resulting rational polynomial has exactly the group tested by the Lean cardinality condition.",
+          "definitions": "Section 4 counts dominating vertex subsets by size, and section 1 defines the group of the splitting field over the rational numbers. Both conventions are retained.",
+          "hypotheses": "The graph is finite and simple. Disconnected and empty graphs are allowed, and the question is unconditional.",
+          "reviewer": "site-review-LB_oFk2L50GTUR4DJLb7cVJOd6_9f0JFUc_jRCvr7H4",
+          "scope": "Question 4 sentence one is complete on its own. Sentence two asks about the cyclic group of order three for the entire polynomial. The degree-three factor question has its own source in Proposition 6.3.",
+          "source_statement": "Section 5, Question 4 first sentence, page 15 of the fixed first arXiv version, asks whether some nontrivial finite group of odd order occurs as the Galois group of a domination polynomial."
+        },
+        "dependencies": "The target uses Mathlib and the stated graph and polynomial constructions. Lemma 5.1, Proposition 5.3 and Corollary 5.4 provide the context for the question and its conditional obstruction.",
+        "domains": "Graphs have finitely many vertices and are undirected and simple. The integer coefficients are interpreted as rationals for the splitting field, and group orders are natural numbers.",
+        "evidence": {
+          "audit_sha256": "163c74b94f0bc95d13dd05ef045eb7a2750dbe3e8ae1cd406e6ef3430df9b358",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ad4faade973d5bbc616a8e59c306e735195fc4c39784ef046a8056c64c4d6d8"
+        },
+        "nonvacuity": "Relabeling represents every finite simple graph, and the full vertex set yields a leading term for each graph. The existence of an odd nontrivial group for this family remains the question.",
+        "preparer": "site-publication-961fed76afa49d3045d75124dc68d00725df2f19",
+        "reviewer": "site-review-LB_oFk2L50GTUR4DJLb7cVJOd6_9f0JFUc_jRCvr7H4",
+        "source_sha256": "518b1fa5bde04b558722b3fa046e6e1093264eca1d2d77ed7b09f2be1affd139",
+        "target_digest": "df2f573c6e6416d9d32a207722e956fbe13f0dd1f7dba21218d3879830e66297"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "961fed76afa49d3045d75124dc68d00725df2f19",
         "sha256": "518b1fa5bde04b558722b3fa046e6e1093264eca1d2d77ed7b09f2be1affd139"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df2f573c6e6416d9d32a207722e956fbe13f0dd1f7dba21218d3879830e66297"
     }
   }
