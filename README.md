@@ -1,3 +1,23 @@
+# Nontrivial odd-order Galois groups of domination polynomials
+
+## Original statement
+
+Does there exist a finite simple graph $G$ such that the splitting field of its domination polynomial $D(G,X)$ over $\mathbb{Q}$ has a Galois group of odd order greater than one?
+
+## Source or original work
+
+José Luis Cosme-Álvarez and Adrián Zenteno. On the inverse Galois problem for domination polynomials. arXiv preprint, version 1, 2026. Section 5, the first sentence of Question 4, page 15.
+
+## Definitions and assumptions
+
+Let $G=(V,E)$ be a finite simple graph, possibly disconnected. A subset $S\subseteq V$ is dominating if every vertex in $V\setminus S$ has a neighbor in $S$. The domination polynomial is
+$$
+D(G,X)=\sum_{\substack{S\subseteq V\\ S\text{ dominates }G}} X^{|S|}\in\mathbb{Z}[X].
+$$
+Let $L_G$ be the splitting field over $\mathbb{Q}$ of this entire polynomial. The group in the question is $\operatorname{Gal}(L_G/\mathbb{Q})$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
