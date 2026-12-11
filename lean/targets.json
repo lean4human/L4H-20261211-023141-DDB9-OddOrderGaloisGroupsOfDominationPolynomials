@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023141-DDB9-OddOrderGaloisGroupsOfDominationPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite simple graph $G$ such that the splitting field of its domination polynomial $D(G,X)$ over $\\mathbb{Q}$ has a Galois group of odd order greater than one?",
+          "title": "Nontrivial odd-order Galois groups of domination polynomials",
+          "value": "A positive answer would realize an odd-order group of order greater than one by a domination polynomial and provide a counterexample to Oboudi’s conjecture on domination polynomials with only real roots. A negative answer would establish the odd-order obstruction unconditionally."
+        },
+        "zh": {
+          "statement": "是否存在有限简单图 $G$，使其支配多项式 $D(G,X)$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群阶数为大于一的奇数？",
+          "title": "支配多项式的非平凡奇数阶伽罗瓦群",
+          "value": "肯定答案将给出由支配多项式实现的非平凡奇数阶群，并给出 Oboudi 关于仅有实根的支配多项式之猜想的反例。否定答案将无条件确立奇数阶的实现障碍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 5, the first sentence of Question 4, page 15.",
+        "path": "README.md",
+        "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed the question. M. R. Oboudi formulated the conjecture used for the conditional obstruction in Corollary 5.4.",
+        "revision": "961fed76afa49d3045d75124dc68d00725df2f19",
+        "sha256": "518b1fa5bde04b558722b3fa046e6e1093264eca1d2d77ed7b09f2be1affd139"
+      },
+      "state": "preparing",
+      "target_digest": "df2f573c6e6416d9d32a207722e956fbe13f0dd1f7dba21218d3879830e66297"
+    }
+  }
 }
