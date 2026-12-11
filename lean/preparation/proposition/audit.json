@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural vertex count is allowed to be zero. The empty graph has polynomial one and therefore a trivial group.",
+      "clause": "finite-simple-graph",
+      "conclusion": "A graph from the indicated domain must witness the property of its own entire domination polynomial.",
+      "definitions": "A simple graph supplies symmetric irreflexive adjacency, matching the undirected loopless graph in section four.",
+      "dependencies": "The graph is given by the Mathlib simple graph type. The existential statement uses this type without any external theorem.",
+      "hypotheses": "The source specifies finiteness and simplicity and permits disconnected graphs. The target places no connectivity requirement on the graph.",
+      "nonvacuity": "Every finite vertex set can be identified bijectively with the labels for its cardinality. Relabeling preserves dominating sets and their sizes.",
+      "quantifiers": "The existential binders range jointly over a natural vertex count and a graph on exactly that many labels.",
+      "scope_and_credit": "Cosme-Álvarez and Zenteno ask about finite simple graphs. Connectivity is part of the separate factor question in section six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset dominates precisely when the graph has no vertices. An isolated vertex must belong to every dominating set.",
+      "clause": "dominating-subset",
+      "conclusion": "The filtered family consists of exactly the dominating sets whose cardinalities determine the polynomial terms.",
+      "definitions": "Enumerating the powerset of all labels gives all vertex subsets. The adjacency disjunction is precisely the test for domination in section four.",
+      "dependencies": "The filter uses classical decidability on a finite enumeration and the adjacency relation of the same graph.",
+      "hypotheses": "For a vertex already in the subset, no adjacency witness is needed. Outside the subset, an adjacent member of the subset is required.",
+      "nonvacuity": "The full vertex set always passes the filter, including for disconnected graphs and the graph with no vertices.",
+      "quantifiers": "Within a graph, the filter tests every vertex and may choose a different neighbor from the candidate set for each uncovered vertex.",
+      "scope_and_credit": "This clause formalizes the graph-theoretic definition in section four for arbitrary finite simple graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set contributes the highest-degree term with coefficient one. For zero vertices this gives the constant polynomial one.",
+      "clause": "domination-polynomial",
+      "conclusion": "The result is the full domination polynomial of the given graph, with every dominating set counted exactly once.",
+      "definitions": "The one-variable polynomial is the sum of powers of the variable with exponent the cardinality of the selected dominating set.",
+      "dependencies": "The definition uses the finite set sum and polynomial powers. Removing rational linear factors for field calculations is optional.",
+      "hypotheses": "The displayed integer coefficient polynomial is interpreted in the rational coefficient ring for the splitting field, via the canonical embedding.",
+      "nonvacuity": "The highest-degree term shows the polynomial is nonzero for every possible witness graph.",
+      "quantifiers": "There is one summand for each dominating set. Grouping those summands by cardinality yields the paper’s coefficient for each degree.",
+      "scope_and_credit": "The coefficient formula comes from section four. The target keeps all factors of the polynomial presented there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero constant or a polynomial split over the rationals has the rational splitting field and a group of order one.",
+      "clause": "full-splitting-field",
+      "conclusion": "The natural cardinality is the order of the full splitting-field group that is tested in the final conjunction.",
+      "definitions": "The polynomial Galois group is the group of automorphisms of its splitting field fixing the rational base field.",
+      "dependencies": "The group comes from Mathlib polynomial Galois theory for the polynomial defined immediately above it.",
+      "hypotheses": "All coefficients are read over the rationals. The field is defined whether or not the domination polynomial is irreducible or has repeated roots.",
+      "nonvacuity": "The splitting field is finite Galois even if some of the original roots are repeated, so its automorphism group is finite.",
+      "quantifiers": "For each potential witness graph, the group is attached to the full polynomial in the same existential scope.",
+      "scope_and_credit": "Section one defines the group over the rationals. The second viewpoint of section six studies groups of individual irreducible factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one is odd but is expressly excluded. Every odd order greater than one meets the two numerical tests.",
+      "clause": "nontrivial-odd-order-existence",
+      "conclusion": "A proof gives a witness of odd group order greater than one. A disproof excludes such a witness for every finite simple graph.",
+      "definitions": "The group can be chosen to be the computed Galois group itself. The strict inequality excludes the trivial group and oddness specifies its order.",
+      "dependencies": "Corollary 5.4 gives a conditional negation under Oboudi’s conjecture. The Lean proposition states the underlying question without this premise.",
+      "hypotheses": "A witness may have any finite number of vertices and any odd group order greater than one. The question is unconditional.",
+      "nonvacuity": "The order constraints are compatible as numerical conditions. Whether a domination polynomial attains them is the open content of the question.",
+      "quantifiers": "The first sentence asks for at least one graph and some nontrivial finite group of odd order. Both witnesses are existential.",
+      "scope_and_credit": "The obligation is Question 4 first sentence. The separately worded whole-polynomial cyclic order three case is a stronger existence question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ad4faade973d5bbc616a8e59c306e735195fc4c39784ef046a8056c64c4d6d8",
+  "repository": "lean4human/L4H-20261211-023141-DDB9-OddOrderGaloisGroupsOfDominationPolynomials",
+  "reviewer_operation": "site-review-LB_oFk2L50GTUR4DJLb7cVJOd6_9f0JFUc_jRCvr7H4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Question 4 follows a discussion about realizing any one nontrivial odd-order group and is followed by an explicit particular case for order three. The frozen existential graph statement keeps the entire polynomial, the rational base field and both restrictions on group order. The graph and polynomial definitions agree with sections one and four. Every finite simple graph can be relabeled. The order-three case has its own sentence and the irreducible factor viewpoint has a distinct question in section six.",
+  "source_digest": "518b1fa5bde04b558722b3fa046e6e1093264eca1d2d77ed7b09f2be1affd139",
+  "target_id": "proposition"
+}

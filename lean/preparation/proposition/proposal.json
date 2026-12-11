@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple graph, possibly disconnected.",
+      "id": "finite-simple-graph",
+      "lean_fragment": "  exact ∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V$ is dominating if every vertex in $V\\setminus S$ has a neighbor in $S$.",
+      "id": "dominating-subset",
+      "lean_fragment": "    let dominatingSets := (Finset.univ : Finset (Fin n)).powerset.filter\n      (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ u : Fin n, u ∈ S ∧ G.Adj v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domination polynomial is\n$$\nD(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}} X^{|S|}\\in\\mathbb{Z}[X].\n$$",
+      "id": "domination-polynomial",
+      "lean_fragment": "    let dominationPolynomial : Polynomial ℚ :=\n      Finset.sum dominatingSets (fun S => Polynomial.X ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L_G$ be the splitting field over $\\mathbb{Q}$ of this entire polynomial. The group in the question is $\\operatorname{Gal}(L_G/\\mathbb{Q})$.",
+      "id": "full-splitting-field",
+      "lean_fragment": "    let dominationPolynomial : Polynomial ℚ :=\n      Finset.sum dominatingSets (fun S => Polynomial.X ^ S.card)\n    let groupOrder := Nat.card dominationPolynomial.Gal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite simple graph $G$ such that the splitting field of its domination polynomial $D(G,X)$ over $\\mathbb{Q}$ has a Galois group of odd order greater than one?",
+      "id": "nontrivial-odd-order-existence",
+      "lean_fragment": "    1 < groupOrder ∧ Odd groupOrder",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-961fed76afa49d3045d75124dc68d00725df2f19",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether a finite simple graph has an entire domination polynomial whose splitting field over the rational numbers has a Galois group of odd order greater than one. A negative answer would make the obstruction unconditional.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed the question and proved the conditional obstruction. M. R. Oboudi proposed the real-rootedness conjecture used as its premise.",
+      "motivation": "If the Galois group of a domination polynomial has odd order, then every root of that polynomial is real. An example with a nontrivial group of odd order would refute Oboudi’s conjectural description of the graphs with this property.",
+      "statement": "Does there exist a finite simple graph $G$ such that the splitting field of its domination polynomial $D(G,X)$ over $\\mathbb{Q}$ has a Galois group of odd order greater than one?",
+      "title": "Nontrivial odd-order Galois groups of domination polynomials"
+    },
+    "zh": {
+      "contribution": "本形式化询问是否存在有限简单图，使其整个支配多项式在有理数域上的分裂域伽罗瓦群阶数为大于一的奇数。否定答案将无条件确立这一实现障碍。",
+      "credit": "José Luis Cosme-Álvarez 和 Adrián Zenteno 提出了这个问题并证明了条件性的实现障碍。该结果以 M. R. Oboudi 提出的实根支配多项式猜想为前提。",
+      "motivation": "支配多项式的伽罗瓦群若为奇数阶，该多项式的根就必须全是实数。若能实现非平凡奇数阶群，就能否证 Oboudi 对这类图的猜想刻画。",
+      "statement": "是否存在有限简单图 $G$，使其支配多项式 $D(G,X)$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群阶数为大于一的奇数？",
+      "title": "支配多项式的非平凡奇数阶伽罗瓦群"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023141-DDB9-OddOrderGaloisGroupsOfDominationPolynomials",
+  "review_scope": {
+    "boundary_cases": "On the graph with no vertices the empty dominating set contributes the polynomial one. Its group has order one, so permitting that graph cannot supply a witness.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition is existence of a graph for which the entire polynomial has a Galois group of odd order greater than one.",
+      "correspondence": "Relabel a finite graph by its vertex count, filter its subsets by the adjacency condition, and sum one variable power per dominating set. The resulting rational polynomial has exactly the group tested by the Lean cardinality condition.",
+      "definitions": "Section 4 counts dominating vertex subsets by size, and section 1 defines the group of the splitting field over the rational numbers. Both conventions are retained.",
+      "hypotheses": "The graph is finite and simple. Disconnected and empty graphs are allowed, and the question is unconditional.",
+      "reviewer": "site-review-LB_oFk2L50GTUR4DJLb7cVJOd6_9f0JFUc_jRCvr7H4",
+      "scope": "Question 4 sentence one is complete on its own. Sentence two asks about the cyclic group of order three for the entire polynomial. The degree-three factor question has its own source in Proposition 6.3.",
+      "source_statement": "Section 5, Question 4 first sentence, page 15 of the fixed first arXiv version, asks whether some nontrivial finite group of odd order occurs as the Galois group of a domination polynomial."
+    },
+    "dependencies": "The target uses Mathlib and the stated graph and polynomial constructions. Lemma 5.1, Proposition 5.3 and Corollary 5.4 provide the context for the question and its conditional obstruction.",
+    "domains": "Graphs have finitely many vertices and are undirected and simple. The integer coefficients are interpreted as rationals for the splitting field, and group orders are natural numbers.",
+    "nonvacuity": "Relabeling represents every finite simple graph, and the full vertex set yields a leading term for each graph. The existence of an odd nontrivial group for this family remains the question.",
+    "preparer": "site-publication-961fed76afa49d3045d75124dc68d00725df2f19",
+    "reviewer": "site-review-LB_oFk2L50GTUR4DJLb7cVJOd6_9f0JFUc_jRCvr7H4",
+    "source_sha256": "518b1fa5bde04b558722b3fa046e6e1093264eca1d2d77ed7b09f2be1affd139",
+    "target_digest": "df2f573c6e6416d9d32a207722e956fbe13f0dd1f7dba21218d3879830e66297"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 5, the first sentence of Question 4, page 15.",
+    "path": "README.md",
+    "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed the question. M. R. Oboudi formulated the conjecture used for the conditional obstruction in Corollary 5.4.",
+    "revision": "961fed76afa49d3045d75124dc68d00725df2f19",
+    "sha256": "518b1fa5bde04b558722b3fa046e6e1093264eca1d2d77ed7b09f2be1affd139"
+  },
+  "source_digest": "518b1fa5bde04b558722b3fa046e6e1093264eca1d2d77ed7b09f2be1affd139",
+  "sources": {
+    "README.md": {
+      "sha256": "518b1fa5bde04b558722b3fa046e6e1093264eca1d2d77ed7b09f2be1affd139"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    let dominatingSets := (Finset.univ : Finset (Fin n)).powerset.filter\n      (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ u : Fin n, u ∈ S ∧ G.Adj v u)\n    let dominationPolynomial : Polynomial ℚ :=\n      Finset.sum dominatingSets (fun S => Polynomial.X ^ S.card)\n    let groupOrder := Nat.card dominationPolynomial.Gal\n    1 < groupOrder ∧ Odd groupOrder\n",
+    "state": "preparing",
+    "target_digest": "df2f573c6e6416d9d32a207722e956fbe13f0dd1f7dba21218d3879830e66297"
+  },
+  "target_id": "proposition"
+}
